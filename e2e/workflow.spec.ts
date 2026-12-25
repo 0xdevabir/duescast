@@ -110,6 +110,21 @@ test("a treasurer goes from an empty account to an adopted plan", async ({ page,
   expect(csv).toContain("2056");
   expect(csv).toContain("25007.69");
 
+  // A year later: one project is finished and the forecast moves on.
+  await page.goto(`${building}/history`);
+  const record = page.locator("form", { has: page.getByRole("button", { name: "Record project" }) });
+  await record.locator("[name=componentId]").selectOption({ label: "Entry doors and intercom" });
+  await record.locator("[name=actualCost]").fill("19,420.50");
+  await record.getByRole("button", { name: "Record project" }).click();
+  await expect(record.getByRole("status")).toContainText("next due in 2042");
+  await page.goto(`${building}/history/next-year`);
+  await page.locator("[name=openingBalance]").fill("101,250");
+  await page.locator("[name=reserveContribution]").fill("36,977");
+  await checkScreen(page, "next year");
+  await page.getByRole("button", { name: "Start 2028" }).click();
+  await page.waitForURL(building);
+  await expect(page.getByLabel("Into reserves in 2028")).toBeVisible();
+
   // Someone else with an account sees nothing.
   const other = await (await browser.newContext()).newPage();
   await signUp(other);
