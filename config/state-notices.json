@@ -1,0 +1,24 @@
+{
+  "notices": [
+    {
+      "states": ["WA"],
+      "status": "confirmed",
+      "checkedOn": "2026-12-25",
+      "sourceName": "RCW 64.90.545",
+      "sourceUrl": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.90.545",
+      "text": "Washington law asks for a first reserve study by a reserve professional, an update every year, and an update by a professional with a site visit at least every third year. There are exceptions, including where the study would cost more than 10% of the annual budget."
+    },
+    {
+      "states": ["CA", "DE", "FL", "HI", "MD", "NV", "NJ", "OR", "TN", "UT", "VA"],
+      "status": "secondary",
+      "checkedOn": "2026-12-25",
+      "sourceName": "Condo Control state list, July 29, 2026",
+      "sourceUrl": "https://www.condocontrol.com/blog/reserve-study-requirements-by-state/",
+      "text": "A 2026 industry list includes {state} among states with reserve study rules. Check the current law."
+    }
+  ],
+  "other": {
+    "status": "unconfirmed",
+    "text": "We have not confirmed the rules for {state}. That does not mean there are none."
+  }
+}

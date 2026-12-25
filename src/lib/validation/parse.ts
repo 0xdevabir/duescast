@@ -50,6 +50,6 @@ export function parseQuantity(text: string): Parsed {
 export function parseWhole(text: string, min: number, max: number, unit = "number"): Parsed {
   const t = text.trim().replace(/,/g, "");
   if (!/^\d{1,9}$/.test(t) || Number(t) < min || Number(t) > max)
-    return fail(`Enter a whole ${unit} from ${min.toLocaleString("en-US", { useGrouping: max < 1900 || max > 2200 })} to ${max.toLocaleString("en-US", { useGrouping: max < 1900 || max > 2200 })}.`);
+    return fail(`Enter a whole ${unit} from ${min.toLocaleString("en-US", { useGrouping: unit !== "year" })} to ${max.toLocaleString("en-US", { useGrouping: unit !== "year" })}.`);
   return { ok: true, value: Number(t) };
 }

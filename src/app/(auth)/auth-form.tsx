@@ -1,15 +1,15 @@
 "use client";
 
-import { useActionState } from "react";
 import { TextField } from "@/components/fields";
+import { useForm } from "@/components/use-form";
 import type { FormState } from "@/lib/form";
 
 type Props = { action: (state: FormState, data: FormData) => Promise<FormState>; button: string; newPassword?: boolean };
 
 export function AuthForm({ action, button, newPassword }: Props) {
-  const [state, submit, pending] = useActionState(action, {});
+  const { state, pending, form } = useForm(action);
   return (
-    <form action={submit} className="mt-8 grid max-w-md gap-5" noValidate>
+    <form {...form} className="mt-8 grid max-w-md gap-5">
       {state.message ? <p role="alert" className="note note-short">{state.message}</p> : null}
       <TextField label="Email" name="email" type="email" autoComplete="email" required defaultValue={state.values?.email} error={state.errors?.email} />
       <TextField
