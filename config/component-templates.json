@@ -1,0 +1,22 @@
+{
+  "about": "Starting points only. Quantities, costs and lives are made-up examples, not market prices.",
+  "templates": [
+    { "key": "flat-roof", "name": "Flat roof membrane", "category": "Roof", "quantity": 9000, "unitCost": 20, "usefulLife": 20, "remainingLife": 10, "per": "square foot" },
+    { "key": "pitched-roof", "name": "Shingle roof", "category": "Roof", "quantity": 12000, "unitCost": 8, "usefulLife": 25, "remainingLife": 12, "per": "square foot" },
+    { "key": "gutters", "name": "Gutters and downspouts", "category": "Roof", "quantity": 800, "unitCost": 15, "usefulLife": 25, "remainingLife": 12, "per": "foot" },
+    { "key": "painting", "name": "Exterior painting", "category": "Exterior", "quantity": 1, "unitCost": 48000, "usefulLife": 8, "remainingLife": 4, "per": "job" },
+    { "key": "siding", "name": "Siding repair and replacement", "category": "Exterior", "quantity": 1, "unitCost": 90000, "usefulLife": 30, "remainingLife": 15, "per": "job" },
+    { "key": "balconies", "name": "Balcony waterproofing", "category": "Exterior", "quantity": 24, "unitCost": 2500, "usefulLife": 12, "remainingLife": 6, "per": "balcony" },
+    { "key": "windows", "name": "Common area windows", "category": "Exterior", "quantity": 20, "unitCost": 1200, "usefulLife": 30, "remainingLife": 15, "per": "window" },
+    { "key": "paving", "name": "Parking lot resurfacing", "category": "Grounds", "quantity": 15500, "unitCost": 4, "usefulLife": 25, "remainingLife": 12, "per": "square foot" },
+    { "key": "sealcoat", "name": "Parking lot sealing", "category": "Grounds", "quantity": 15500, "unitCost": 0.5, "usefulLife": 4, "remainingLife": 2, "per": "square foot" },
+    { "key": "fence", "name": "Perimeter fence", "category": "Grounds", "quantity": 600, "unitCost": 45, "usefulLife": 20, "remainingLife": 10, "per": "foot" },
+    { "key": "pool", "name": "Pool resurfacing", "category": "Grounds", "quantity": 1, "unitCost": 25000, "usefulLife": 12, "remainingLife": 6, "per": "job" },
+    { "key": "elevator", "name": "Elevator modernization", "category": "Building systems", "quantity": 1, "unitCost": 140000, "usefulLife": 25, "remainingLife": 12, "per": "elevator" },
+    { "key": "boiler", "name": "Boiler", "category": "Building systems", "quantity": 1, "unitCost": 55000, "usefulLife": 20, "remainingLife": 10, "per": "boiler" },
+    { "key": "water-heater", "name": "Shared water heater", "category": "Building systems", "quantity": 2, "unitCost": 9000, "usefulLife": 12, "remainingLife": 6, "per": "heater" },
+    { "key": "fire-panel", "name": "Fire alarm panel", "category": "Building systems", "quantity": 1, "unitCost": 22000, "usefulLife": 15, "remainingLife": 7, "per": "panel" },
+    { "key": "hallways", "name": "Hallway carpet and lighting", "category": "Interior", "quantity": 1, "unitCost": 28000, "usefulLife": 12, "remainingLife": 6, "per": "job" },
+    { "key": "entry", "name": "Entry doors and intercom", "category": "Interior", "quantity": 1, "unitCost": 18000, "usefulLife": 15, "remainingLife": 7, "per": "job" }
+  ]
+}

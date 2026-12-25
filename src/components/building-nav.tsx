@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 
-const PAGES = [["settings", "Settings"]] as const;
+const PAGES = [["components", "Components"], ["settings", "Settings"]] as const;
 
 export function BuildingNav({ id }: { id: string }) {
   const path = usePathname();
@@ -12,7 +12,7 @@ export function BuildingNav({ id }: { id: string }) {
   useEffect(() => { if (menu.current) menu.current.open = false; }, [path]);
   const items = PAGES.map(([slug, label]) => {
     const href = slug ? `/app/${id}/${slug}` : `/app/${id}`;
-    return { href, label, here: path === href };
+    return { href, label, here: slug ? path.startsWith(href) : path === href };
   });
   const list = (item: string, here: string, ul: string) => (
     <ul className={ul}>
