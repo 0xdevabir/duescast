@@ -121,10 +121,48 @@
   .table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
   .table th { text-align: left; font-weight: 600; vertical-align: bottom; border-bottom: 2px solid var(--color-ink); padding: 0.4rem 0.75rem 0.4rem 0; line-height: 1.25; }
   .table td, .table tbody th { border-bottom: 1px solid var(--color-steel); padding: 0.55rem 0.75rem 0.55rem 0; vertical-align: top; }
+  .table tbody th { line-height: inherit; }
   .table .num { text-align: right; white-space: nowrap; }
   .table > * > tr > :last-child { padding-right: 0; }
+  /* A year that ends short: hatched margin, tinted row, and the word "Short". */
+  .short-row { background: repeating-linear-gradient(135deg, var(--color-copper) 0 2px, transparent 0 5px) no-repeat left / 0.625rem 100%, var(--color-copper-wash); }
+  tr.short-row > :first-child, li.short-row { padding-left: 1.125rem; }
+  li.short-row { padding-right: 0.5rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* The dues slider: a scale bar with alternating blocks, as on a building plan. */
+@layer components {
+  .ruler {
+    --bar: 0.875rem;
+    appearance: none; display: block; width: 100%; height: 3.25rem; margin: 0; background: transparent; cursor: grab; touch-action: pan-y;
+  }
+  .ruler:active { cursor: grabbing; }
+  .ruler::-webkit-slider-runnable-track {
+    height: var(--bar);
+    background:
+      repeating-linear-gradient(90deg, transparent 0 calc(100% / 10), #fff 0 20%) no-repeat center / calc(100% - var(--thumb) - 4px) calc(100% - 4px),
+      linear-gradient(var(--color-ink), var(--color-ink)) no-repeat center / calc(100% - var(--thumb)) 100%;
+  }
+  .ruler::-moz-range-track {
+    height: var(--bar);
+    background:
+      repeating-linear-gradient(90deg, transparent 0 calc(100% / 10), #fff 0 20%) no-repeat center / calc(100% - var(--thumb) - 4px) calc(100% - 4px),
+      linear-gradient(var(--color-ink), var(--color-ink)) no-repeat center / calc(100% - var(--thumb)) 100%;
+  }
+  .ruler::-webkit-slider-thumb {
+    appearance: none; width: var(--thumb); height: 2.75rem; margin-top: calc((var(--bar) - 2.75rem) / 2);
+    border: 3px solid #fff; outline: 2px solid var(--color-verdigris-deep);
+    background: linear-gradient(90deg, transparent calc(50% - 1.5px), #fff 0 calc(50% + 1.5px), transparent 0) no-repeat center / 100% 55%, var(--color-verdigris);
+  }
+  .ruler::-moz-range-thumb {
+    width: var(--thumb); height: 2.75rem; box-sizing: border-box; border-radius: 0; border: 3px solid #fff; outline: 2px solid var(--color-verdigris-deep);
+    background: linear-gradient(90deg, transparent calc(50% - 1.5px), #fff 0 calc(50% + 1.5px), transparent 0) no-repeat center / 100% 55%, var(--color-verdigris);
+  }
+  .ruler:focus-visible { outline: none; }
+  .ruler:focus-visible::-webkit-slider-thumb { outline: 5px solid var(--color-ink); }
+  .ruler:focus-visible::-moz-range-thumb { outline: 5px solid var(--color-ink); }
 }

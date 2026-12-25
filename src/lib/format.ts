@@ -8,10 +8,10 @@ export function money(cents: number): string {
   return `${cents < 0 ? "-" : ""}$${group(whole)}.${String(abs % 100).padStart(2, "0")}`;
 }
 
-/** Whole dollars. Rounded towards zero for a balance; use dollarsUp for an amount someone must find. */
+/** Whole dollars, always rounded down, so a balance never looks better than it is. Use dollarsUp for an amount someone must find. */
 export function dollars(cents: number): string {
-  const whole = Math.trunc(Math.abs(cents) / 100);
-  return `${cents < 0 && whole > 0 ? "-" : ""}$${group(whole)}`;
+  const whole = Math.floor(cents / 100);
+  return `${whole < 0 ? "-" : ""}$${group(Math.abs(whole))}`;
 }
 
 export const dollarsUp = (cents: number) => `$${group(Math.ceil(Math.abs(cents) / 100))}`;
