@@ -33,13 +33,14 @@ export type WorkspaceProps = {
   line: LendingLine | null;
   save?: (state: FormState, data: FormData) => Promise<FormState>;
   scenarios?: string;
+  download?: string;
   children?: ReactNode;
 };
 
 const never = async () => ({});
 const balances = (opening: number, rows: { closing: number }[]) => [opening, ...rows.map((r) => r.closing)];
 
-export function Workspace({ building, startFy, operating, reserve, groups, plan, goal: savedGoal, line, save, scenarios, children }: WorkspaceProps) {
+export function Workspace({ building, startFy, operating, reserve, groups, plan, goal: savedGoal, line, save, scenarios, download, children }: WorkspaceProps) {
   const [amount, setAmount] = useState(plan.firstYear);
   const [text, setText] = useState(moneyInput(plan.firstYear));
   const { state, pending, form } = useForm(save ?? never);
@@ -169,6 +170,7 @@ export function Workspace({ building, startFy, operating, reserve, groups, plan,
           This compares savings with wear so far. It does not show when money runs out.
         </p>
         <div className="mt-6"><YearTable projection={table} projects={projects} startFy={startFy} caption="Reserve fund for each of the 30 years on this plan" /></div>
+        {download ? <p className="mt-5 text-sm"><a href={download} download className="inline-flex min-h-11 items-center font-semibold">Download the saved plan as a spreadsheet file (CSV)</a></p> : null}
       </section>
     </>
   );

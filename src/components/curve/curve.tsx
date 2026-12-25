@@ -8,8 +8,8 @@ import { axisMoney, moneyDomain, spread } from "./scale";
 export type Series = {
   id: string;
   label: string;
-  /** Balance at the start, then at the end of each of the 30 years. */
-  balances: number[];
+  /** Balance at the start, then at the end of each of the 30 years. Null where an older plan does not cover the year. */
+  balances: (number | null)[];
   color: string;
   dash?: string;
   /** The plan being shown: drawn heavier, with the areas above and below the ground line filled. */
@@ -45,7 +45,7 @@ export function Curve({ series, projects, startFy, summary, title = "Reserve bal
   const narrow = width < 640;
   const font = 14;
   const years = series[0]!.balances.length - 1;
-  const { top, bottom, step, clipped } = moneyDomain(series.flatMap((s) => s.balances));
+  const { top, bottom, step, clipped } = moneyDomain(series.flatMap((s) => s.balances.filter((v) => v !== null)));
 
   const named = [...projects].sort((a, z) => z.cost - a.cost).slice(0, 3).sort((a, z) => a.year - z.year);
   const longest = Math.max(0, ...series.map((s) => s.label.length));
@@ -75,20 +75,22 @@ export function Curve({ series, projects, startFy, summary, title = "Reserve bal
   const ground = y(0);
   const floor = headroom + drawing;
 
-  const path = (s: Series) => s.balances.map((v, k) => `${k ? "L" : "M"}${x(k).toFixed(1)} ${(headroom + ((top - v) / (top - bottom)) * drawing).toFixed(1)}`).join("");
+  const path = (s: Series) =>
+    s.balances.map((v, k) => (v === null ? "" : `${(s.balances[k - 1] ?? null) === null ? "M" : "L"}${x(k).toFixed(1)} ${(headroom + ((top - v) / (top - bottom)) * drawing).toFixed(1)}`)).join("");
   const main = series.find((s) => s.main);
   const area = main ? `${path(main)}L${x(years)} ${ground}L${x(0)} ${ground}Z` : "";
   const ticks: number[] = [];
   for (let v = 0; v <= top; v += step) ticks.push(v);
   for (let v = -step; v > bottom; v -= step) ticks.push(v);
-  const ends = spread(series.map((s) => y(s.balances[years]!)), 19, floor - 2);
+  const ends = spread(series.map((s) => y(s.balances.filter((v) => v !== null).at(-1) ?? 0)), 19, floor - 2);
   const every = narrow ? 10 : 5;
 
   const yearName = (k: number) => (k === 0 ? `Start of ${startFy}` : `End of ${startFy + k - 1}`);
   const due = (k: number) => projects.filter((p) => p.year === k);
+  const balance = (s: Series, k: number) => { const v = s.balances[k] ?? null; return v === null ? "not covered" : dollars(v); };
   const say = (k: number) => {
     const d = due(k);
-    return `${yearName(k)}. ${series.map((s) => `${s.label}: ${dollars(s.balances[k]!)}`).join(". ")}.${d.length ? ` Due: ${d.map((p) => `${p.name}, ${dollars(p.cost)}`).join("; ")}.` : ""}`;
+    return `${yearName(k)}. ${series.map((s) => `${s.label}: ${balance(s, k)}`).join(". ")}.${d.length ? ` Due: ${d.map((p) => `${p.name}, ${dollars(p.cost)}`).join("; ")}.` : ""}`;
   };
   const point = (e: PointerEvent<HTMLElement>) => {
     const r = e.currentTarget.getBoundingClientRect();
@@ -169,7 +171,7 @@ export function Curve({ series, projects, startFy, summary, title = "Reserve bal
           {at !== null ? (
             <g>
               <line x1={x(at)} x2={x(at)} y1={headroom} y2={floor} stroke="var(--color-ink)" strokeWidth="1.5" />
-              {series.map((s) => <circle key={s.id} cx={x(at)} cy={y(s.balances[at]!)} r="5" fill={s.color} stroke="#fff" strokeWidth="2" />)}
+              {series.map((s) => (s.balances[at] ?? null) === null ? null : <circle key={s.id} cx={x(at)} cy={y(s.balances[at]!)} r="5" fill={s.color} stroke="#fff" strokeWidth="2" />)}
             </g>
           ) : null}
         </svg>
@@ -181,7 +183,7 @@ export function Curve({ series, projects, startFy, summary, title = "Reserve bal
             <p className="font-semibold">{yearName(at)}</p>
             {series.map((s) => (
               <p key={s.id} className="flex justify-between gap-3">
-                <span>{s.label}</span><span className={`fig ${s.balances[at]! < 0 ? "text-copper" : ""}`}>{dollars(s.balances[at]!)}</span>
+                <span>{s.label}</span><span className={`fig ${(s.balances[at] ?? 0) < 0 ? "text-copper" : ""}`}>{balance(s, at)}</span>
               </p>
             ))}
             {due(at).length ? (

@@ -38,8 +38,7 @@ export function projectsOf(b: Building, startFy: number): ProjectEvent[] {
     .sort((a, z) => a.year - z.year || z.cost - a.cost || a.name.localeCompare(z.name));
 }
 
-/** Total growth from year 1 to year t, for showing a cost in later prices. */
-export const inYear = (cents: number, inflationBps: number, year: number) => Number(grow(BigInt(cents), BigInt(inflationBps), year - 1));
+/** An amount after one yearly increase, rounded to the cent. */
 export const oneYearGrowth = (cents: number, bps: number) => Number((2n * BigInt(cents) * (BP + BigInt(bps)) + BP) / (2n * BP));
 
 /** "Flat roof is due that year." */

@@ -111,7 +111,7 @@ describe("the inventory", () => {
 describe("from stored rows to the engine", () => {
   const a = { startFy: 2027, openingBalance: 0, inflationBps: 300, interestBps: 0 };
   const roof = { id: "r", name: "Roof", quantityMilli: 1000, unitCost: 100_00, usefulLife: 20, nextDueFy: 2030, repeats: true };
-  const done = (fiscalYear: number) => [{ componentId: "r", fiscalYear, actualCost: 90_00 }];
+  const done = (fiscalYear: number) => [{ componentId: "r", fiscalYear, actualCost: 90_00, replacedDueFy: 2030 }];
 
   it("keeps a project finished in the first year in that year's spending, at its real cost", () => {
     const b = engineBuilding(a, [roof], done(2027));
@@ -127,6 +127,8 @@ describe("from stored rows to the engine", () => {
   it("drops a one-off part finished in an earlier year", () => {
     expect(engineBuilding(a, [{ ...roof, repeats: false }], done(2026)).components).toEqual([]);
     expect(engineBuilding(a, [{ ...roof, repeats: false }], done(2027)).components).toHaveLength(1);
+    // Planned once more, later than the work on record.
+    expect(engineBuilding(a, [{ ...roof, repeats: false, nextDueFy: 2040 }], done(2026)).components).toHaveLength(1);
   });
 });
 

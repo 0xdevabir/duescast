@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { remainingLife } from "@/lib/building-inputs";
+import { isFinished, remainingLife } from "@/lib/building-inputs";
 import { componentCost } from "@/lib/engine";
 import { dollars, moneyShort, plural, quantity } from "@/lib/format";
 import { ownAssociation } from "@/lib/own";
 import { componentsOf, MAX_COMPONENTS, type Component } from "@/lib/services/components";
+import { recordsOf, type CompletedProject } from "@/lib/services/history";
 import { CATEGORIES, templates } from "@/lib/templates";
 import { COST_SOURCES } from "@/lib/validation/component";
 
@@ -13,7 +14,10 @@ export const metadata: Metadata = { title: "Components" };
 const Source = ({ c }: { c: Component }) =>
   c.isExample ? <span className="font-semibold text-copper">Example. Replace with your quote.</span> : <>{COST_SOURCES[c.costSource]}</>;
 
-function Due({ c, startFy }: { c: Component; startFy: number }) {
+function Due({ c, startFy, records }: { c: Component; startFy: number; records: CompletedProject[] }) {
+  const done = records.find((r) => r.componentId === c.id && r.fiscalYear === startFy);
+  if (done) return <>{c.repeats ? `${startFy + c.usefulLife}, done in ${startFy}` : `Done in ${startFy}, one-off`}</>;
+  if (isFinished(c, records, startFy)) return <>Finished, one-off</>;
   const left = remainingLife(c, startFy);
   if (c.nextDueFy < startFy) return <><span className="font-semibold text-copper">Overdue</span> since {c.nextDueFy}</>;
   return <>{startFy + left}{c.repeats ? "" : ", one-off"}</>;
@@ -23,6 +27,7 @@ export default async function ComponentsPage({ params }: { params: Promise<{ id:
   const { id } = await params;
   const { db, association: a } = await ownAssociation(id);
   const rows = componentsOf(db, id);
+  const records = recordsOf(db, id);
   const examples = rows.filter((c) => c.isExample).length;
   const total = rows.reduce((n, c) => n + componentCost(c.quantityMilli, c.unitCost), 0);
   const full = rows.length >= MAX_COMPONENTS;
@@ -54,7 +59,7 @@ export default async function ComponentsPage({ params }: { params: Promise<{ id:
                   <td className="num">{quantity(c.quantityMilli)} × {moneyShort(c.unitCost)}</td>
                   <td className="num fig">{dollars(componentCost(c.quantityMilli, c.unitCost))}</td>
                   <td className="num">{plural(c.usefulLife, "year")}</td>
-                  <td className="!pl-6"><Due c={c} startFy={a.startFy} /></td>
+                  <td className="!pl-6"><Due c={c} startFy={a.startFy} records={records} /></td>
                   <td><Source c={c} /></td>
                 </tr>
               ))}
@@ -67,7 +72,7 @@ export default async function ComponentsPage({ params }: { params: Promise<{ id:
                   <Link href={`${base}/${c.id}`} className="font-semibold">{c.name}</Link>
                   <span className="fig">{dollars(componentCost(c.quantityMilli, c.unitCost))}</span>
                 </div>
-                <p className="mt-1 text-sm">Next due: <Due c={c} startFy={a.startFy} /></p>
+                <p className="mt-1 text-sm">Next due: <Due c={c} startFy={a.startFy} records={records} /></p>
                 <p className="hint">Lasts {plural(c.usefulLife, "year")}. <Source c={c} /></p>
               </li>
             ))}
