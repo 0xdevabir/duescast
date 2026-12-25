@@ -10,8 +10,11 @@ async function PublicNav() {
   const user = await currentUser();
   return (
     <nav aria-label="Main" className="flex flex-wrap gap-x-6 text-sm">
+      <Link className={navLink} href="/demo">Demo</Link>
+      <Link className={navLink} href="/how-it-works">How it works</Link>
       <Link className={navLink} href="/check">Lending line check</Link>
-      {user ? <Link className={navLink} href="/app">Your buildings</Link> : <Link className={navLink} href="/login">Log in</Link>}
+      {/* On a phone this one sits beside the name, so that the others fit on one line. */}
+      <Link className={`${navLink} max-sm:absolute max-sm:right-[1.125rem] max-sm:top-0`} href={user ? "/app" : "/login"}>{user ? "Your buildings" : "Log in"}</Link>
     </nav>
   );
 }
@@ -21,15 +24,20 @@ export function SiteFrame({ children, nav }: { children: ReactNode; nav?: ReactN
   return (
     <>
       <header className="border-b border-steel print:hidden">
-        <div className="sheet flex min-h-16 flex-wrap items-center justify-between gap-x-6">
+        <div className="sheet relative flex min-h-16 flex-wrap items-center justify-between gap-x-6">
           <Wordmark />
           {nav ?? <PublicNav />}
         </div>
       </header>
       <main id="main" className="flex-1">{children}</main>
       <footer className="mt-20 border-t-4 border-ink py-8 text-sm text-soft print:hidden">
-        <div className="sheet">
+        <div className="sheet flex flex-wrap items-center justify-between gap-x-10 gap-y-3">
           <p className="measure">{FOOTER_LINE}</p>
+          <nav aria-label="Footer" className="flex flex-wrap gap-x-6">
+            <Link className={navLink} href="/demo">Demo</Link>
+            <Link className={navLink} href="/how-it-works">How it works</Link>
+            <Link className={navLink} href="/check">Lending line check</Link>
+          </nav>
         </div>
       </footer>
     </>

@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: { default: "Duescast: a 30-year reserve forecast for condo boards", template: "%s | Duescast" },
   description:
     "List the shared parts of your building, see the years the money runs out, and find dues that hold for 30 years.",
+  openGraph: { siteName: "Duescast", type: "website", locale: "en_US" },
 };
 
 export const viewport: Viewport = { themeColor: "#f3f6f7", width: "device-width", initialScale: 1 };

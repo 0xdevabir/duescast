@@ -176,3 +176,7 @@
   a { color: inherit; }
   svg { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }
+
+/* The landing page draws its line once. */
+.draw-line { animation: draw-line 1.4s ease-out 0.15s backwards; }
+@keyframes draw-line { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
