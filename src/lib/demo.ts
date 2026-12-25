@@ -1,3 +1,4 @@
+import type { ScenarioPlan } from "@/lib/forecast";
 import type { SavedGoal } from "@/lib/goal";
 import type { AssociationInput } from "@/lib/validation/association";
 import type { ComponentInput } from "@/lib/validation/component";
@@ -30,3 +31,9 @@ export const DEMO_FLOOR = 2_500_000;
 export const demoGoal: SavedGoal = { kind: "floor", floor: DEMO_FLOOR, percentBps: 10_000, byFy: demoAssociation.startFy + 29, lending: false };
 /** Smallest first-year amount for that goal with 3% yearly increases. Checked in tests/components.test.ts. */
 export const DEMO_PROPOSAL_FIRST_YEAR = 3_697_700;
+
+/** Other plans the demo board is comparing. The charge is the smallest that keeps the same goal. */
+export const demoScenarios: { kind: "keep" | "special"; plan: ScenarioPlan & { name: string } }[] = [
+  { kind: "keep", plan: { name: "Keep today’s amount", firstYear: demoAssociation.reserveContribution, increaseBps: 0, rampYears: 0, thereafterBps: 0, special: [], shifts: {} } },
+  { kind: "special", plan: { name: "Lower dues, one-off charge", firstYear: 2_500_000, increaseBps: 300, rampYears: 29, thereafterBps: 300, special: [{ fy: 2031, amount: 28_218_700 }], shifts: {} } },
+];

@@ -32,7 +32,7 @@ export default async function ForecastPage({ params }: { params: Promise<{ id: s
     <div className="pt-9">
       <Workspace
         building={building} startFy={a.startFy} operating={a.operatingAssessments} reserve={a.reserveContribution} groups={unitGroupsOf(db, a)} plan={proposal}
-        goal={readGoal(a.goalJson, a.startFy)} line={lendingLine(db, a)} save={saveAmountAction.bind(null, id)}
+        goal={readGoal(a.goalJson, a.startFy)} line={lendingLine(db, a)} save={saveAmountAction.bind(null, id)} scenarios={`/app/${id}/scenarios/${proposal.id}`}
       >
         {examples ? (
           <p className="note note-short measure mt-8 text-sm">

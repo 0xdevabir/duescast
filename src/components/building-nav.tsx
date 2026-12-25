@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 
-const PAGES = [["", "Forecast"], ["components", "Components"], ["lending", "Lending line"], ["settings", "Settings"]] as const;
+const PAGES = [["", "Forecast"], ["components", "Components"], ["scenarios", "Scenarios"], ["lending", "Lending line"], ["settings", "Settings"]] as const;
 
 export function BuildingNav({ id }: { id: string }) {
   const path = usePathname();

@@ -91,7 +91,7 @@ Each is one commit and push, with typecheck, lint and tests passing.
 - [x] **F7 Components.** Inventory, templates marked as examples, edit, duplicate, delete, limits.
 - [x] **F8 Forecast workspace.** Curve, slider, result sentence, year table, percent funded, timing warning, example-cost notice, empty state. Saves the slider to the proposal scenario.
 - [x] **F9 Smallest amount.** Three goals, optional lending percentage, which limit decided it, baseline label, association lending page.
-- [ ] **F10 Scenarios.** Four starting points, editor, solve a one-off charge, overlay and comparison table, mark as proposal.
+- [x] **F10 Scenarios.** Four starting points, editor, solve a one-off charge, overlay and comparison table, mark as proposal.
 - [ ] **F11 Owner proposal.** Draft, preview, publish a snapshot, turn off, `/p/[token]`, print layout, honest "If we vote no".
 - [ ] **F12 Actuals and history.** Record a project, new quote, start next year, adopt a version, overlay, CSV. Test the completed-this-year and "Start next year" rules above.
 - [ ] **F13 Landing, demo and guide.** Landing page with the live demo curve, `/demo`, `/how-it-works`, metadata. Fictional data labelled as demo.
