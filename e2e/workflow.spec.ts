@@ -70,8 +70,11 @@ test("a treasurer goes from an empty account to an adopted plan", async ({ page,
   await page.getByRole("button", { name: "Work out the smallest amount" }).click();
   await expect(page.getByLabel("Total")).toHaveValue("111,322");
   await checkScreen(page, "new scenario");
+  const longName = "Lower dues now and one larger charge when the flat roof is replaced";
+  await page.locator("[name=name]").fill(longName);
   await page.getByRole("button", { name: "Add scenario" }).click();
   await page.waitForURL(/\/scenarios$/);
+  await expect(page.locator("figcaption").getByText(longName, { exact: true })).toBeVisible();
   await checkScreen(page, "scenarios");
 
   // The owner page works without an account until the board turns it off.

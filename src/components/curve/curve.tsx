@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import type { ProjectEvent } from "@/lib/forecast";
 import { dollars } from "@/lib/format";
-import { axisMoney, moneyDomain, spread } from "./scale";
+import { axisMoney, moneyDomain, spread, wrap } from "./scale";
 
 export type Series = {
   id: string;
@@ -16,6 +16,7 @@ export type Series = {
   main?: boolean;
 };
 
+const LINE_HEIGHT = 19;
 
 /** Keeps words readable where a line passes behind them. */
 const halo = { stroke: "var(--color-paper)", strokeWidth: 4, paintOrder: "stroke", strokeLinejoin: "round" } as const;
@@ -48,9 +49,10 @@ export function Curve({ series, projects, startFy, summary, title = "Reserve bal
   const { top, bottom, step, clipped } = moneyDomain(series.flatMap((s) => s.balances.filter((v) => v !== null)));
 
   const named = [...projects].sort((a, z) => z.cost - a.cost).slice(0, 3).sort((a, z) => a.year - z.year);
-  const longest = Math.max(0, ...series.map((s) => s.label.length));
+  const labels = series.map((s) => wrap(s.label, 24));
+  const longest = Math.max(0, ...labels.flat().map((l) => l.length));
   const left = narrow ? 46 : 58;
-  const right = narrow ? 8 : Math.min(190, longest * 7.4 + 18);
+  const right = narrow ? 8 : longest * 7.4 + 18;
   const plot = Math.max(120, width - left - right);
   const x = (k: number) => left + (k / years) * plot;
 
@@ -82,7 +84,7 @@ export function Curve({ series, projects, startFy, summary, title = "Reserve bal
   const ticks: number[] = [];
   for (let v = 0; v <= top; v += step) ticks.push(v);
   for (let v = -step; v > bottom; v -= step) ticks.push(v);
-  const ends = spread(series.map((s) => y(s.balances.filter((v) => v !== null).at(-1) ?? 0)), 19, floor - 2);
+  const ends = spread(series.map((s) => y(s.balances.filter((v) => v !== null).at(-1) ?? 0)), labels.map((l) => l.length * LINE_HEIGHT + 5), floor + 9);
   const every = narrow ? 10 : 5;
 
   const yearName = (k: number) => (k === 0 ? `Start of ${startFy}` : `End of ${startFy + k - 1}`);
@@ -109,7 +111,7 @@ export function Curve({ series, projects, startFy, summary, title = "Reserve bal
     <figure className="break-inside-avoid">
       <figcaption className="flex flex-wrap items-center gap-x-7 gap-y-1 text-sm">
         <span className="font-semibold">{title}</span>
-        {series.map((s) => <span key={s.id} className="inline-flex items-center gap-2"><Swatch s={s} />{s.label}</span>)}
+        {series.map((s) => <span key={s.id} className="inline-flex max-w-full items-center gap-2"><Swatch s={s} /><span className="min-w-0 break-words">{s.label}</span></span>)}
       </figcaption>
       <p className="sr-only">{summary}</p>
       <div
@@ -159,7 +161,9 @@ export function Curve({ series, projects, startFy, summary, title = "Reserve bal
             ))}
           </g>
           {narrow ? null : series.map((s, i) => (
-            <text key={s.id} x={left + plot + 12} y={ends[i]! + 5} fontWeight={s.main ? 700 : 400}>{s.label}</text>
+            <text key={s.id} fontWeight={s.main ? 700 : 400}>
+              {labels[i]!.map((l, n) => <tspan key={n} x={left + plot + 12} y={ends[i]! + 5 + (n - (labels[i]!.length - 1) / 2) * LINE_HEIGHT}>{l}</tspan>)}
+            </text>
           ))}
           {clipped ? <text x={left + 8} y={floor - 9} {...halo}>Continues below</text> : null}
 

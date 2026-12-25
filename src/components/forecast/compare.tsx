@@ -35,7 +35,7 @@ export function Compare({ items, building, startFy, operating, groups, base, mar
   const shown = [results.find((r) => r.s.id === proposal.id)!, ...slots.flatMap((id) => results.filter((r) => r.s.id === id && !r.s.isProposal))];
   const series: Series[] = shown.map(({ s, p }) => {
     const i = place(s.id);
-    return { id: s.id, label: s.name.length > 24 ? `${s.name.slice(0, 23)}…` : s.name, balances: [building.opening, ...p.rows.map((r) => r.closing)], ...(s.isProposal ? { color: LINE.plan, main: true } : { color: LINE.others[i]!, dash: LINE.dashes[i] }) };
+    return { id: s.id, label: s.name, balances: [building.opening, ...p.rows.map((r) => r.closing)], ...(s.isProposal ? { color: LINE.plan, main: true } : { color: LINE.others[i]!, dash: LINE.dashes[i] }) };
   });
 
   const tenth = startFy + 9;

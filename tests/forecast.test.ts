@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { moneyDomain, niceCeil, spread, axisMoney } from "@/components/curve/scale";
+import { moneyDomain, niceCeil, spread, wrap, axisMoney } from "@/components/curve/scale";
 import { NotFoundError, requireAssociation } from "@/lib/access";
 import { demoGoal } from "@/lib/demo";
 import { project } from "@/lib/engine";
@@ -62,10 +62,19 @@ describe("the drawing", () => {
     expect([axisMoney(-15_000_000), axisMoney(125_000_000), axisMoney(0)]).toEqual(["-$150k", "$1.25M", "$0"]);
   });
   it("moves labels apart", () => {
-    const out = spread([100, 100, 40], 18, 110);
+    const out = spread([100, 100, 40], [18, 18, 18], 119);
     expect(out[2]).toBe(40);
     expect(Math.abs(out[0]! - out[1]!)).toBeGreaterThanOrEqual(18);
     expect(Math.max(...out)).toBeLessThanOrEqual(110);
+    const [tall, short] = spread([100, 100], [54, 18], 119) as [number, number];
+    expect(Math.abs(tall - short)).toBeGreaterThanOrEqual(36);
+    expect(Math.max(tall + 27, short + 9)).toBeLessThanOrEqual(119);
+  });
+  it("wraps a long name without losing any of it", () => {
+    expect(wrap("Lower dues, one-off charge", 24)).toEqual(["Lower dues, one-off", "charge"]);
+    const name = "A".repeat(50) + " and more words after it";
+    expect(wrap(name, 24).join("").replace(/ /g, "")).toBe(name.replace(/ /g, ""));
+    expect(Math.max(...wrap(name, 24).map((l) => l.length))).toBeLessThanOrEqual(24);
   });
 });
 

@@ -33,12 +33,24 @@ export function moneyDomain(values: number[]) {
   return { top, bottom: Math.min(Math.max(low * 1.08, limit), -0.07 * top), step, clipped: low < limit };
 }
 
-/** Moves labels apart so that none overlap. Returns new positions in the original order. */
-export function spread(positions: number[], gap: number, max: number): number[] {
-  const order = positions.map((y, i) => ({ y, i })).sort((a, b) => a.y - b.y);
-  order.forEach((p, n) => { if (n) p.y = Math.max(p.y, order[n - 1]!.y + gap); });
+/** Breaks a label into lines of at most `max` characters, so that all of it can be read. */
+export function wrap(text: string, max: number): string[] {
+  const lines: string[] = [];
+  for (const word of text.split(/\s+/).flatMap((w) => w.match(new RegExp(`.{1,${max}}`, "gu")) ?? [])) {
+    const last = lines.at(-1);
+    if (last !== undefined && last.length + 1 + word.length <= max) lines[lines.length - 1] = `${last} ${word}`;
+    else lines.push(word);
+  }
+  return lines;
+}
+
+/** Moves labels apart so that none overlap. Takes their middles, heights and the lowest edge, and returns new middles in the original order. */
+export function spread(middles: number[], heights: number[], edge: number): number[] {
+  const order = middles.map((y, i) => ({ y, i, h: heights[i]! })).sort((a, b) => a.y - b.y);
+  const gap = (n: number) => (order[n]!.h + order[n + 1]!.h) / 2;
+  order.forEach((p, n) => { if (n) p.y = Math.max(p.y, order[n - 1]!.y + gap(n - 1)); });
   for (let n = order.length - 1; n >= 0; n--) {
-    const ceiling = n === order.length - 1 ? max : order[n + 1]!.y - gap;
+    const ceiling = n === order.length - 1 ? edge - order[n]!.h / 2 : order[n + 1]!.y - gap(n);
     order[n]!.y = Math.min(order[n]!.y, ceiling);
   }
   return order.sort((a, b) => a.i - b.i).map((p) => p.y);
