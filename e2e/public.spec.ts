@@ -15,6 +15,7 @@ test("the demo works without an account and saves nothing", async ({ page }) => 
   await page.getByLabel("Into reserves in 2027").fill("14,400");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("2033");
   await expect(page.getByRole("button", { name: /^Save/ })).toHaveCount(0);
+  await expect(page.getByText("Lines that reach the bottom edge go lower.")).toBeVisible();
   await checkScreen(page, "demo");
   await page.goto("/demo/proposal");
   await expect(page.getByText("If we vote no")).toBeVisible();

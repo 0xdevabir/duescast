@@ -51,17 +51,20 @@ export function Curve({ series, projects, startFy, summary, title = "Reserve bal
   const named = [...projects].sort((a, z) => z.cost - a.cost).slice(0, 3).sort((a, z) => a.year - z.year);
   const labels = series.map((s) => wrap(s.label, 24));
   const longest = Math.max(0, ...labels.flat().map((l) => l.length));
-  const left = narrow ? 46 : 58;
+  const ticks: number[] = [];
+  for (let v = 0; v <= top; v += step) ticks.push(v);
+  for (let v = -step; v > bottom; v -= step) ticks.push(v);
+  const left = Math.max(narrow ? 46 : 58, Math.max(...ticks.map((v) => axisMoney(v).length)) * 7.4 + 10);
   const right = narrow ? 8 : longest * 7.4 + 18;
   const plot = Math.max(120, width - left - right);
   const x = (k: number) => left + (k / years) * plot;
 
-  // Names of the largest projects sit in up to three rows above the drawing.
+  // The largest projects are named above the drawing, in up to three rows. A phone has no room for that without a line
+  // running through a name, so there each line carries only its year and the names stand in a sentence above the chart.
   const rowEnds: number[] = [];
-  const names = named.map((p) => {
+  const names = narrow ? [] : named.map((p) => {
     const cx = x(p.year - 0.5);
-    const limit = narrow ? 26 : 40;
-    const text = `${p.name.length > limit ? `${p.name.slice(0, limit - 1)}…` : p.name}, ${p.fy}`;
+    const text = `${p.name.length > 40 ? `${p.name.slice(0, 39)}…` : p.name}, ${p.fy}`;
     const w = text.length * 7.3;
     // To the right of its line, else to the left, else wherever it fits.
     const from = cx + 6 + w <= width - 2 ? cx + 6 : cx - 6 - w >= 0 ? cx - 6 - w : width - 2 - w;
@@ -70,9 +73,13 @@ export function Curve({ series, projects, startFy, summary, title = "Reserve bal
     rowEnds[row] = Math.max(from + w, cx);
     return { ...p, cx, text, from, row };
   });
-  const headroom = rowEnds.length * 22 + 10;
+  const dueYears = narrow ? [...new Set(named.map((p) => p.year))] : [];
+  const yearSpots = spread(dueYears.map((k) => x(k - 0.5)), dueYears.map(() => 36), width);
+  const largest = [...new Set(named.map((p) => p.name))].map((name) => `${name} in ${named.filter((p) => p.name === name).map((p) => p.fy).join(" and ")}`);
+  const headroom = narrow ? (dueYears.length ? 40 : 10) : rowEnds.length * 22 + 10;
   const drawing = narrow ? 210 : 330;
-  const height = headroom + drawing + 30;
+  const height = headroom + drawing + (clipped ? 52 : 30);
+  const yearsAt = headroom + drawing + 21;
   const y = (v: number) => headroom + ((top - Math.max(bottom, Math.min(top, v))) / (top - bottom)) * drawing;
   const ground = y(0);
   const floor = headroom + drawing;
@@ -81,9 +88,6 @@ export function Curve({ series, projects, startFy, summary, title = "Reserve bal
     s.balances.map((v, k) => (v === null ? "" : `${(s.balances[k - 1] ?? null) === null ? "M" : "L"}${x(k).toFixed(1)} ${(headroom + ((top - v) / (top - bottom)) * drawing).toFixed(1)}`)).join("");
   const main = series.find((s) => s.main);
   const area = main ? `${path(main)}L${x(years)} ${ground}L${x(0)} ${ground}Z` : "";
-  const ticks: number[] = [];
-  for (let v = 0; v <= top; v += step) ticks.push(v);
-  for (let v = -step; v > bottom; v -= step) ticks.push(v);
   const ends = spread(series.map((s) => y(s.balances.filter((v) => v !== null).at(-1) ?? 0)), labels.map((l) => l.length * LINE_HEIGHT + 5), floor + 9);
   const every = narrow ? 10 : 5;
 
@@ -114,6 +118,7 @@ export function Curve({ series, projects, startFy, summary, title = "Reserve bal
         {series.map((s) => <span key={s.id} className="inline-flex max-w-full items-center gap-2"><Swatch s={s} /><span className="min-w-0 break-words">{s.label}</span></span>)}
       </figcaption>
       <p className="sr-only">{summary}</p>
+      {narrow && largest.length ? <p className="mt-2 text-sm text-soft">Largest projects: {largest.join(", ")}.</p> : null}
       <div
         ref={box} className="relative mt-3 touch-pan-y"
         {...(inspect ? {
@@ -152,6 +157,13 @@ export function Curve({ series, projects, startFy, summary, title = "Reserve bal
             </g>
           ))}
 
+          {dueYears.map((k, i) => (
+            <g key={k}>
+              <path d={`M${yearSpots[i]} 19L${x(k - 0.5)} 30V${ground}`} stroke="var(--color-steel-deep)" fill="none" />
+              <text x={yearSpots[i]} y={14} textAnchor="middle">{startFy + k - 1}</text>
+            </g>
+          ))}
+
           <line x1={left - 6} x2={left + plot + (narrow ? 8 : 6)} y1={ground} y2={ground} stroke="var(--color-ink)" strokeWidth="5" />
           {[...new Set(projects.map((p) => p.year))].map((year) => <rect key={year} x={x(year - 0.5) - 3.5} y={ground - 9} width="7" height="9" fill="var(--color-ink)" />)}
 
@@ -165,12 +177,12 @@ export function Curve({ series, projects, startFy, summary, title = "Reserve bal
               {labels[i]!.map((l, n) => <tspan key={n} x={left + plot + 12} y={ends[i]! + 5 + (n - (labels[i]!.length - 1) / 2) * LINE_HEIGHT}>{l}</tspan>)}
             </text>
           ))}
-          {clipped ? <text x={left + 8} y={floor - 9} {...halo}>Continues below</text> : null}
+          {clipped ? <text x={left} y={yearsAt + 22} fill="var(--color-soft)">{narrow ? "Lines at the bottom edge go lower." : "Lines that reach the bottom edge go lower."}</text> : null}
 
           {Array.from({ length: years }, (_, i) => i).filter((i) => i % every === 0).map((i) => (
-            <text key={i} x={x(i + 0.5)} y={height - 9} textAnchor="middle" fill="var(--color-soft)">{startFy + i}</text>
+            <text key={i} x={x(i + 0.5)} y={yearsAt} textAnchor="middle" fill="var(--color-soft)">{startFy + i}</text>
           ))}
-          <text x={x(years - 0.5)} y={height - 9} textAnchor={narrow ? "end" : "middle"} dx={narrow ? 8 : 0} fill="var(--color-soft)">{startFy + years - 1}</text>
+          <text x={x(years - 0.5)} y={yearsAt} textAnchor={narrow ? "end" : "middle"} dx={narrow ? 8 : 0} fill="var(--color-soft)">{startFy + years - 1}</text>
 
           {at !== null ? (
             <g>
