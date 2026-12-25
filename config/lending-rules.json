@@ -9,9 +9,9 @@
     {
       "agency": "fannie_mae", "minBps": 1500, "effectiveFrom": "2027-01-04", "dateBasis": "application date",
       "status": "scheduled", "checkedOn": "2026-12-25",
-      "sourceUrl": "https://infobytes.orrick.com/2026-03-27/fannie-mae-and-freddie-mac-revise-homeowners-insurance-and-condominium-requirements/",
-      "sourceName": "Orrick summary, March 27, 2026",
-      "note": "Five industry groups asked on November 19, 2026 for a one-year delay. We found no decision. We have not read the lender letter itself, only professional summaries of it."
+      "sourceUrl": "https://www.mpamag.com/us/specialty/wholesale/the-big-interview-namb-pushes-fhfa-to-delay-condo-changes-as-jan-4-start-nears/601918",
+      "sourceName": "Mortgage Professional America article, December 23, 2026",
+      "note": "Five industry groups asked on November 19, 2026 for a one-year delay. We found no decision. Scotsman Guide gave the same start date on November 19, 2026. We have not read the lender letter itself, only articles about it."
     },
     {
       "agency": "freddie_mac", "minBps": 1000, "effectiveFrom": null, "dateBasis": "date the lender received the application",

@@ -63,7 +63,7 @@ Percentages, dates, sources and status live only in `config/lending-rules.json`.
 
 These points were open when the rules were last checked, on December 25, 2026.
 
-1. **The text of the 15% change.** Fannie Mae's lender letter LL-2026-03 and Freddie Mac's Bulletin 2026-C are PDFs that we could not read. The 15% line and its start date come from summaries by professionals. The Selling Guide page we read still gave 10%.
+1. **The text of the 15% change.** Fannie Mae's lender letter LL-2026-03 and Freddie Mac's Bulletin 2026-C are PDFs that we could not read. The 15% line and its start date, January 4, 2027, come from articles: [Scotsman Guide, November 19, 2026](https://www.scotsmanguide.com/news/industry-groups-ask-fhfa-to-delay-condo-reserve-increase/), [Mortgage Professional America, December 23, 2026](https://www.mpamag.com/us/specialty/wholesale/the-big-interview-namb-pushes-fhfa-to-delay-condo-changes-as-jan-4-start-nears/601918) and [Reserve Study Group](https://www.reservestudygroup.com/post/fannie-mae-condo-reserve-requirements). The Selling Guide page we read still gave 10%.
 2. **Whether the date will move.** Five industry groups asked on November 19, 2026 for a one-year delay. We found no decision.
 3. **Whether a plan that stays only a little above $0 satisfies a lender.** The app never says that it does.
 4. **Whether an insurance pass-through can be left out of the assessments.** It is not offered as an exclusion. Any amount a person types in can only lead to "lender decides".

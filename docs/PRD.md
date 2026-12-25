@@ -204,7 +204,7 @@ The first row meets the line at 10%. The JSON also covers E (recorded cost, earl
 | R3 | Fannie Mae's test = budgeted replacement reserve allocation / annual budgeted **assessment income**, which includes regular common expense fees | **Confirmed**, Selling Guide B4-2.2-02 [S2]. Not total expenses, not the bank balance |
 | R4 | A lender **may** leave out: incidental income the project does not rely on; income for utilities normally paid by owners (cable, internet); income allocated to reserve accounts; special assessment income | **Confirmed** [S2]. "May", so it is the lender's choice |
 | R5 | Minimum is 10% now | **Confirmed**: Fannie Mae [S2], Freddie Mac [S4] |
-| R6 | Minimum becomes 15% for applications dated on or after 4 January 2027, both agencies | **Confirmed by professional sources** [S5, S6, S8]. The Selling Guide page still says 10%. We could not open the text of LL-2026-03 or Freddie Mac Bulletin 2026-C, which are PDFs |
+| R6 | Minimum becomes 15% for applications dated on or after 4 January 2027, both agencies | **Confirmed only by secondary sources**, not from the original text. The date is in [S6, S8, S9] and in CAI [S5]; Orrick [S5] gives the 15% but only "early 2027". The Selling Guide page still says 10%. We could not open the text of LL-2026-03 or Freddie Mac Bulletin 2026-C, which are PDFs |
 | R7 | Five groups asked on 19 November 2026 for a delay to 4 January 2028 | **Confirmed**. No decision found; a 23 December 2026 article still gives 4 January 2027 [S6, S9] |
 | R8 | Fannie Mae uses the application date, Freddie Mac the application **received** date | Freddie Mac wording confirmed for its August 2026 changes [S4]; professional source for the 15% change [S8] |
 | R9 | Alternative: a lender may use a reserve study by an independent, expert third party, completed or updated within three years of project approval. The budget must include its highest recommended amount. Baseline funding does not count | **Confirmed**: Fannie Mae [S2]. Freddie Mac confirms the highest-amount and baseline rules [S4] |
@@ -258,7 +258,7 @@ Every association sees a notice for its state; it links to the statute when one 
 - S2 [Fannie Mae Selling Guide B4-2.2-02, Full Review](https://selling-guide.fanniemae.com/sel/b4-2.2-02/full-review-process), updated 5 August 2026
 - S3 [Selling Guide B4-2.1-02, Waiver of Project Review](https://selling-guide.fanniemae.com/sel/b4-2.1-02/waiver-project-review), 5 August 2026
 - S4 [Freddie Mac condominium FAQ](https://sf.freddiemac.com/faqs/condominium-unit-mortgage-faq)
-- S5 [Orrick, 27 March 2026](https://infobytes.orrick.com/2026-03-27/fannie-mae-and-freddie-mac-revise-homeowners-insurance-and-condominium-requirements/); [CAI, March 2026](https://advocacy.caionline.org/fannie-freddie-update031826/)
+- S5 [Orrick, 27 March 2026](https://infobytes.orrick.com/2026-03-27/fannie-mae-and-freddie-mac-revise-homeowners-insurance-and-condominium-requirements/), for the percentage only, it does not give the start date; [CAI, March 2026](https://advocacy.caionline.org/fannie-freddie-update031826/)
 - S6 [MPA, 23 December 2026](https://www.mpamag.com/us/specialty/wholesale/the-big-interview-namb-pushes-fhfa-to-delay-condo-changes-as-jan-4-start-nears/601918)
 - S7 [Association Reserves, percent funded](https://www.reservestudy.com/resource/article/what-exactly-is-percent-funded/)
 - S8 [Reserve Study Group, 15% rule](https://www.reservestudygroup.com/post/fannie-mae-condo-reserve-requirements)

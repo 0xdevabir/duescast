@@ -126,4 +126,5 @@ Use example D from the JSON: "Maple Court (demo)", 24 units, start year 2027, st
 - **Adopted plans** cannot be deleted one by one. They go when the building is deleted.
 - **Added `/demo/proposal`,** so that visitors can read an owner page without an account.
 - **Loading states:** buttons and page links show that they are working. There are no `loading.tsx` files, because a page that has started to stream can no longer answer 404 for a record that belongs to someone else.
+- **Source for the 15% start date:** the Orrick article says only "early 2027", so the Fannie Mae row now cites Mortgage Professional America, which gives January 4, 2027. Scotsman Guide gives the same date. The lender letter is still unread.
 - **Browser tests:** Playwright and axe were added as development tools, run with `pnpm test:e2e`.
