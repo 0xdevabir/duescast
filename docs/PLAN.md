@@ -85,7 +85,7 @@ Each is one commit and push, with typecheck, lint and tests passing.
 - [x] **F1 Base.** App, Tailwind tokens and fonts, SQLite and Drizzle with migrations, `setup` script, Vitest, layout shell, 404 and error pages. `pnpm install && pnpm dev` works from a clean clone.
 - [x] **F2 Forecast engine.** `money`, `cycles`, `project`. Tests read `docs/reference/forecast_examples.json` and match A, B, C, D and E for every year, and the `halfUp` and `grow` cases in G. Property tests: closing equals opening plus its parts; zero rates; useful life 1; RUL 0.
 - [x] **F3 Solver and per-unit amounts.** Contribution, one-off charge, percent target, "no solution". Match the solved amounts in A and D and the per-unit cases in G; check that $1 less fails. Solve under 100 ms with 60 components.
-- [ ] **F4 Lending check.** Settings files, rule choice by date, three results, both gaps, `notices.ts`, public `/check`. Match F; test 3 and 4 January 2027, overrides, an out-of-date check date, and 4, 5, 10 and 11 units. Add the wording test from PRD section 7.
+- [x] **F4 Lending check.** Settings files, rule choice by date, three results, both gaps, `notices.ts`, public `/check`. Match F; test 3 and 4 January 2027, overrides, an out-of-date check date, and 4, 5, 10 and 11 units. Add the wording test from PRD section 7.
 - [ ] **F5 Accounts.** Sign up, log in, log out, sessions, attempt limit, `requireAssociation`, `pnpm reset-password <email>`.
 - [ ] **F6 Association setup.** List, set up, settings, unit groups, live total, state notice, delete. Test that a second user gets 404.
 - [ ] **F7 Components.** Inventory, templates marked as examples, edit, duplicate, delete, limits.

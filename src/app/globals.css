@@ -63,10 +63,14 @@
   h2 { font-size: var(--text-xl); font-stretch: 104%; letter-spacing: -0.006em; }
   h3 { font-size: var(--text-lg); }
   p { text-wrap: pretty; }
-  a { color: var(--color-verdigris-deep); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+  a { text-decoration-line: underline; color: var(--color-verdigris-deep); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
   a:hover { text-decoration-thickness: 2px; }
   button, summary, label[for], select { cursor: pointer; }
   button:disabled { cursor: not-allowed; }
+  summary { list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: "+"; display: inline-block; width: 1.1em; flex: none; font-family: var(--font-head); font-weight: 700; }
+  details[open] > summary::before { content: "\2212"; }
   :focus-visible { outline: 3px solid var(--color-ink); outline-offset: 2px; }
   ::selection { background: var(--color-verdigris); color: #fff; }
   [hidden] { display: none !important; }
