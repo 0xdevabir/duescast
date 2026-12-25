@@ -1,0 +1,126 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource-variable/source-sans-3/wght.css";
+
+/* Duescast is drawn like a building section: one thick ground line at $0,
+   money above it, shortfall hatched below it. */
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-paper: #f3f6f7;
+  --color-ink: #22303a;
+  --color-soft: #4c5e69;
+  --color-verdigris: #1f6f6b;
+  --color-verdigris-deep: #165552;
+  --color-verdigris-wash: #dfebea;
+  --color-copper: #a8481f;
+  --color-copper-wash: #f6e8e1;
+  --color-steel: #d5dee2;
+  --color-steel-deep: #738791;
+
+  --font-sans: "Source Sans 3 Variable", "Source Sans 3", system-ui, sans-serif;
+  --font-head: "Archivo Variable", "Archivo", system-ui, sans-serif;
+
+  --text-xs: 0.875rem;
+  --text-sm: 1rem;
+  --text-base: 1.125rem;
+  --text-lg: 1.3125rem;
+  --text-xl: 1.625rem;
+  --text-2xl: 2.125rem;
+  --text-3xl: 2.875rem;
+  --text-4xl: 3.875rem;
+
+  --radius-*: initial;
+  --shadow-*: initial;
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 52rem;
+  --breakpoint-lg: 68rem;
+}
+
+@layer base {
+  html {
+    color: var(--color-ink);
+    background: var(--color-paper);
+    font-family: var(--font-sans);
+    font-size: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-size: var(--text-base);
+    line-height: 1.55;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    font-variant-numeric: tabular-nums;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-head);
+    font-weight: 640;
+    line-height: 1.14;
+    text-wrap: balance;
+  }
+  h1 { font-size: var(--text-2xl); font-stretch: 106%; letter-spacing: -0.012em; }
+  h2 { font-size: var(--text-xl); font-stretch: 104%; letter-spacing: -0.006em; }
+  h3 { font-size: var(--text-lg); }
+  p { text-wrap: pretty; }
+  a { color: var(--color-verdigris-deep); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+  button, summary, label[for], select { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid var(--color-ink); outline-offset: 2px; }
+  ::selection { background: var(--color-verdigris); color: #fff; }
+  [hidden] { display: none !important; }
+}
+
+@layer components {
+  .sheet { width: 100%; max-width: 76rem; margin-inline: auto; padding-inline: 1.125rem; }
+  @media (min-width: 52rem) { .sheet { padding-inline: 2.5rem; } }
+  .measure { max-width: 40rem; }
+  .fig { font-family: var(--font-head); font-weight: 640; }
+
+  /* Buttons say what they do and are at least 44px tall. */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    min-height: 2.875rem; padding: 0.5rem 1.25rem;
+    font-family: var(--font-head); font-size: var(--text-sm); font-weight: 600; line-height: 1.2;
+    text-decoration: none; border: 2px solid var(--color-verdigris);
+    color: var(--color-verdigris-deep); background: transparent;
+  }
+  .btn:hover { background: var(--color-verdigris-wash); }
+  .btn-main { background: var(--color-verdigris); color: #fff; }
+  .btn-main:hover { background: var(--color-verdigris-deep); border-color: var(--color-verdigris-deep); }
+  .btn-remove { border-color: var(--color-steel-deep); color: var(--color-ink); }
+  .btn-remove:hover { background: var(--color-steel); }
+  .btn-text {
+    min-height: 2.75rem; padding: 0.25rem 0; border: 0; background: none; font-family: inherit; font-size: var(--text-sm); font-weight: 600;
+    color: var(--color-verdigris-deep); text-decoration: underline; text-underline-offset: 0.18em; display: inline-flex; align-items: center;
+  }
+  .btn-text:hover { text-decoration-thickness: 2px; }
+  .btn:disabled { opacity: 0.55; }
+
+  .input {
+    width: 100%; min-height: 2.875rem; padding: 0.45rem 0.75rem;
+    background: #fff; color: var(--color-ink); border: 1px solid var(--color-steel-deep); font-size: var(--text-base);
+  }
+  .input:focus-visible { outline: 3px solid var(--color-verdigris); outline-offset: 0; }
+  .input[aria-invalid="true"] { border: 2px solid var(--color-copper); }
+  .label { display: block; font-weight: 600; font-size: var(--text-sm); }
+  .hint { color: var(--color-soft); font-size: var(--text-sm); line-height: 1.4; }
+  .error { color: var(--color-copper); font-size: var(--text-sm); font-weight: 600; line-height: 1.4; }
+  .check { width: 1.375rem; height: 1.375rem; flex: none; accent-color: var(--color-verdigris); }
+
+  /* A notice is a ruled margin note, not a coloured box. */
+  .note { border-left: 4px solid var(--color-steel-deep); padding: 0.125rem 0 0.125rem 1rem; }
+  .note-short { border-left-color: var(--color-copper); }
+  .note-good { border-left-color: var(--color-verdigris); }
+
+  .table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+  .table th { text-align: left; font-weight: 600; vertical-align: bottom; border-bottom: 2px solid var(--color-ink); padding: 0.4rem 0.75rem 0.4rem 0; line-height: 1.25; }
+  .table td, .table tbody th { border-bottom: 1px solid var(--color-steel); padding: 0.55rem 0.75rem 0.55rem 0; vertical-align: top; }
+  .table .num { text-align: right; white-space: nowrap; }
+  .table > * > tr > :last-child { padding-right: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
