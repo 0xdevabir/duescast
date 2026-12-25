@@ -95,7 +95,7 @@ Each is one commit and push, with typecheck, lint and tests passing.
 - [x] **F11 Owner proposal.** Draft, preview, publish a snapshot, turn off, `/p/[token]`, print layout, honest "If we vote no".
 - [x] **F12 Actuals and history.** Record a project, new quote, start next year, adopt a version, overlay, CSV. Test the completed-this-year and "Start next year" rules above.
 - [x] **F13 Landing, demo and guide.** Landing page with the live demo curve, `/demo`, `/how-it-works`, metadata. Fictional data labelled as demo.
-- [ ] **F14 Finish.** Empty, loading and error states; phone at 360px; keyboard and contrast pass; print check; security headers; README. Clean install, build, tests, then the whole workflow in a browser or over HTTP.
+- [x] **F14 Finish.** Empty, loading and error states; phone at 360px; keyboard and contrast pass; print check; security headers; README. Clean install, build, tests, then the whole workflow in a browser or over HTTP.
 
 ## Demo data
 Use example D from the JSON: "Maple Court (demo)", 24 units, start year 2027, state Ohio. The seed runs only in development and only if absent: `demo@duescast.test` / `maple-court-demo`, shown in the README. Component costs are made up; mark them as examples. Do not present templates as market prices.
@@ -109,3 +109,21 @@ Use example D from the JSON: "Maple Court (demo)", 24 units, start year 2027, st
 6. Under "keep today's amount" the later years add up unpaid work and look extreme (-$1,015,650.84 in year 27 of the demo). Lead with the first shortfall, not the largest number.
 7. In the demo, 15% needs $26,683 in reserves, but the forecast needs $36,977 to stay above $25,000. Reaching the lending line does not mean the building is funded; say so on the lending page.
 8. The lending date is days away and could still move. Change `config/lending-rules.json`, not code.
+
+## Changes from plan
+- **Reference check:** every year of examples A to E, and the cases in F and G, matched the engine to the cent. No result disagreed, so neither side was changed.
+- **Repository:** public instead of private, at the owner's request.
+- **Versions:** TypeScript 6 and ESLint 9 are pinned, because the Next.js lint rules do not support the next major versions. pnpm 11 reads `allowBuilds` in `pnpm-workspace.yaml` for `better-sqlite3`.
+- **Scripts:** the setup command is `pnpm db:setup`.
+- **Unit shares** are stored in thousandths, so a share of 1.25 is exact.
+- **Database:** a few columns were added, among them the saved goal and the kind of scenario.
+- **Default goal** for a new building is a balance of at least $10,000, not $0, because a $0 goal is the baseline plan that lenders do not accept.
+- **Lending line for a forecast year:** the highest line listed up to the end of that calendar year.
+- **First forecast year** can no longer be edited once a building has history. "Start next year" moves it on.
+- **Start next year** also moves scenarios on. One-off charges in the past are dropped, and a delay of work that is already overdue loses a year.
+- **Finished one-off parts** are found by their due year and leave the forecast after that year.
+- **Owner proposal:** the preview is its own page. A link that was turned off cannot be turned on again; the board publishes a new one.
+- **Adopted plans** cannot be deleted one by one. They go when the building is deleted.
+- **Added `/demo/proposal`,** so that visitors can read an owner page without an account.
+- **Loading states:** buttons and page links show that they are working. There are no `loading.tsx` files, because a page that has started to stream can no longer answer 404 for a record that belongs to someone else.
+- **Browser tests:** Playwright and axe were added as development tools, run with `pnpm test:e2e`.

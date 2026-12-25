@@ -15,6 +15,7 @@
     "lint": "eslint .",
     "test": "vitest run",
     "reset-password": "tsx scripts/reset-password.ts",
+    "test:e2e": "next build && playwright test",
     "check": "pnpm typecheck && pnpm lint && pnpm test",
     "db:generate": "drizzle-kit generate"
   },
@@ -31,6 +32,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.66.1",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/better-sqlite3": "^9.6.0",

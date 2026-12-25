@@ -1,10 +1,16 @@
 "use client";
 
-import Link from "next/link";
+import Link, { useLinkStatus } from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 
 const PAGES = [["", "Forecast"], ["components", "Components"], ["scenarios", "Scenarios"], ["proposal", "Owner proposal"], ["lending", "Lending line"], ["history", "History"], ["settings", "Settings"]] as const;
+
+/** Marks the page that was asked for while it loads. */
+function Label({ children }: { children: string }) {
+  const { pending } = useLinkStatus();
+  return <span className={pending ? "underline decoration-2 underline-offset-8" : ""}>{children}{pending ? <span className="sr-only"> loading</span> : null}</span>;
+}
 
 export function BuildingNav({ id }: { id: string }) {
   const path = usePathname();
@@ -18,7 +24,7 @@ export function BuildingNav({ id }: { id: string }) {
     <ul className={ul}>
       {items.map((i) => (
         <li key={i.href}>
-          <Link href={i.href} aria-current={i.here ? "page" : undefined} className={`flex min-h-11 items-center text-ink no-underline ${item} ${i.here ? here : ""}`}>{i.label}</Link>
+          <Link href={i.href} aria-current={i.here ? "page" : undefined} className={`flex min-h-11 items-center text-ink no-underline ${item} ${i.here ? here : ""}`}><Label>{i.label}</Label></Link>
         </li>
       ))}
     </ul>

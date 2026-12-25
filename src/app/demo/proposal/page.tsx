@@ -10,6 +10,9 @@ import { today } from "@/lib/today";
 
 export const metadata: Metadata = { title: "Demo owner proposal", description: "The page owners of a made-up building would read before they vote on their reserve dues." };
 
+/** The date and the lending rules are today's, not those of the last build. */
+export const dynamic = "force-dynamic";
+
 export default function DemoProposalPage() {
   const now = today();
   return (
