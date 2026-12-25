@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useDeferredValue, useMemo, useState, type ReactNode } from "react";
-import { Curve, LINE } from "@/components/curve/curve";
+import { Curve } from "@/components/curve/curve";
+import { LINE } from "@/components/curve/scale";
 import { niceCeil } from "@/components/curve/scale";
 import { MoneyField } from "@/components/fields";
 import { FormStatus } from "@/components/form-status";

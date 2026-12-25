@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { Curve, LINE } from "@/components/curve/curve";
+import { Curve } from "@/components/curve/curve";
+import { LINE } from "@/components/curve/scale";
 import { MoneyField, PercentField, SelectField, TextField } from "@/components/fields";
 import { FormStatus } from "@/components/form-status";
 import { useForm } from "@/components/use-form";

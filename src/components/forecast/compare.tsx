@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { Curve, LINE, type Series } from "@/components/curve/curve";
+import { Curve, type Series } from "@/components/curve/curve";
+import { LINE } from "@/components/curve/scale";
 import { perUnitMonthly, perUnitOnce, project, totalWeight, type Building, type UnitGroup } from "@/lib/engine";
 import { increaseWords, planOf, projectsOf, shortfallWords, withShifts, type ScenarioPlan } from "@/lib/forecast";
 import { dollars, money, percent, plural } from "@/lib/format";

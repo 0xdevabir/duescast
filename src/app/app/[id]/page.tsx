@@ -5,6 +5,7 @@ import { Workspace } from "@/components/forecast/workspace";
 import { readGoal } from "@/lib/goal";
 import { ownAssociation } from "@/lib/own";
 import { lendingLine } from "@/lib/rules/own";
+import { stateNotice } from "@/lib/rules/states";
 import { unitGroupsOf } from "@/lib/services/associations";
 import { forecastData } from "@/lib/services/scenarios";
 import { saveAmountAction } from "./actions";
@@ -41,7 +42,7 @@ export default async function ForecastPage({ params }: { params: Promise<{ id: s
         ) : null}
       </Workspace>
       <div className="mt-14">
-        <TitleBlock name={a.name} startFy={a.startFy} opening={a.openingBalance} inflationBps={a.inflationBps} interestBps={a.interestBps} state={a.state} settings={`/app/${id}/settings`} />
+        <TitleBlock name={a.name} startFy={a.startFy} opening={a.openingBalance} inflationBps={a.inflationBps} interestBps={a.interestBps} stateNotice={stateNotice(a.state)} settings={`/app/${id}/settings`} />
       </div>
     </div>
   );

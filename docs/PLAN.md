@@ -92,7 +92,7 @@ Each is one commit and push, with typecheck, lint and tests passing.
 - [x] **F8 Forecast workspace.** Curve, slider, result sentence, year table, percent funded, timing warning, example-cost notice, empty state. Saves the slider to the proposal scenario.
 - [x] **F9 Smallest amount.** Three goals, optional lending percentage, which limit decided it, baseline label, association lending page.
 - [x] **F10 Scenarios.** Four starting points, editor, solve a one-off charge, overlay and comparison table, mark as proposal.
-- [ ] **F11 Owner proposal.** Draft, preview, publish a snapshot, turn off, `/p/[token]`, print layout, honest "If we vote no".
+- [x] **F11 Owner proposal.** Draft, preview, publish a snapshot, turn off, `/p/[token]`, print layout, honest "If we vote no".
 - [ ] **F12 Actuals and history.** Record a project, new quote, start next year, adopt a version, overlay, CSV. Test the completed-this-year and "Start next year" rules above.
 - [ ] **F13 Landing, demo and guide.** Landing page with the live demo curve, `/demo`, `/how-it-works`, metadata. Fictional data labelled as demo.
 - [ ] **F14 Finish.** Empty, loading and error states; phone at 360px; keyboard and contrast pass; print check; security headers; README. Clean install, build, tests, then the whole workflow in a browser or over HTTP.

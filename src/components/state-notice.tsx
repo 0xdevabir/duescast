@@ -1,9 +1,10 @@
 import { longDate } from "@/lib/rules/lending";
-import { stateNotice, STATES } from "@/lib/rules/states";
+import { stateNotice, STATES, type StateNotice as Notice } from "@/lib/rules/states";
 
-export function StateNotice({ state, className = "" }: { state: string; className?: string }) {
-  if (!(state in STATES)) return null;
-  const n = stateNotice(state);
+export const StateNotice = ({ state, className }: { state: string; className?: string }) =>
+  state in STATES ? <NoticeText notice={stateNotice(state)} className={className} /> : null;
+
+export function NoticeText({ notice: n, className = "" }: { notice: Omit<Notice, "status">; className?: string }) {
   return (
     <div className={`note text-sm ${className}`}>
       <p>{n.text}</p>

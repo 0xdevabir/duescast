@@ -43,3 +43,6 @@ export function spread(positions: number[], gap: number, max: number): number[] 
   }
   return order.sort((a, b) => a.i - b.i).map((p) => p.y);
 }
+
+/** Line colours and dashes. Kept out of curve.tsx so that server components can read them too. */
+export const LINE = { plan: "#1f6f6b", today: "#22303a", others: ["#7a4fb0", "#8f6a00", "#2f6fb5"], dashes: ["9 5", "2 4", "12 4 2 4"] };

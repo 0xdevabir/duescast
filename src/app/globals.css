@@ -166,3 +166,13 @@
   .ruler:focus-visible::-webkit-slider-thumb { outline: 5px solid var(--color-ink); }
   .ruler:focus-visible::-moz-range-thumb { outline: 5px solid var(--color-ink); }
 }
+
+/* On paper: Letter, dark text on white, links in full are not needed. */
+@page { size: letter; margin: 0.65in 0.7in; }
+@media print {
+  html { background: #fff; font-size: 76%; }
+  .sheet { max-width: none; padding-inline: 0; }
+  h1, h2, h3 { break-after: avoid; }
+  a { color: inherit; }
+  svg { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}

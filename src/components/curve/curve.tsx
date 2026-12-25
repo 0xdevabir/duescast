@@ -16,7 +16,6 @@ export type Series = {
   main?: boolean;
 };
 
-export const LINE = { plan: "#1f6f6b", today: "#22303a", others: ["#7a4fb0", "#8f6a00", "#2f6fb5"], dashes: ["9 5", "2 4", "12 4 2 4"] };
 
 /** Keeps words readable where a line passes behind them. */
 const halo = { stroke: "var(--color-paper)", strokeWidth: 4, paintOrder: "stroke", strokeLinejoin: "round" } as const;
