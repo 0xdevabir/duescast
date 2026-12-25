@@ -3,8 +3,9 @@ import { z } from "zod";
 import { NotFoundError, requireAssociation, type Association } from "@/lib/access";
 import { engineBuilding } from "@/lib/building-inputs";
 import type { Db } from "@/lib/db";
-import { completedProjects, scenarios } from "@/lib/db/schema";
+import { associations, completedProjects, scenarios } from "@/lib/db/schema";
 import type { ScenarioPlan } from "@/lib/forecast";
+import type { SavedGoal } from "@/lib/goal";
 import { componentsOf } from "./components";
 
 type Row = typeof scenarios.$inferSelect;
@@ -27,9 +28,10 @@ export function proposalOf(db: Db, associationId: string): Scenario {
   return readScenario(row);
 }
 
-/** Saves the slider. Only the first-year amount changes. */
-export function saveProposalAmount(db: Db, userId: string, associationId: string, firstYear: number) {
+/** Saves the slider and the goal. Of the proposal, only the first-year amount changes. */
+export function saveProposalAmount(db: Db, userId: string, associationId: string, firstYear: number, goal: SavedGoal) {
   requireAssociation(db, userId, associationId);
+  db.update(associations).set({ goalJson: JSON.stringify(goal) }).where(eq(associations.id, associationId)).run();
   db.update(scenarios).set({ firstYear }).where(and(eq(scenarios.associationId, associationId), eq(scenarios.isProposal, true))).run();
 }
 

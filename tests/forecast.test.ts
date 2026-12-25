@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { moneyDomain, niceCeil, spread, axisMoney } from "@/components/curve/scale";
-import { NotFoundError } from "@/lib/access";
+import { NotFoundError, requireAssociation } from "@/lib/access";
+import { demoGoal } from "@/lib/demo";
 import { project } from "@/lib/engine";
 import { dueThatYear, increaseWords, keepToday, listWords, planOf, projectsOf, shortfallWords, withShifts } from "@/lib/forecast";
 import { dollars, dollarsUp } from "@/lib/format";
+import { readGoal } from "@/lib/goal";
 import { createAssociation } from "@/lib/services/associations";
 import { proposalOf, saveProposalAmount } from "@/lib/services/scenarios";
 import { associationSchema } from "@/lib/validation/association";
@@ -74,8 +76,9 @@ describe("saving the slider", () => {
     const ben = addUser(db, "ben@example.test");
     const a = createAssociation(db, ana.id, associationSchema.parse({ ...associationText, groups: [] }));
     if (a === "limit") throw new Error("unexpected");
-    expect(() => saveProposalAmount(db, ben.id, a.id, 1)).toThrow(NotFoundError);
-    saveProposalAmount(db, ana.id, a.id, 3_697_700);
+    expect(() => saveProposalAmount(db, ben.id, a.id, 1, demoGoal)).toThrow(NotFoundError);
+    saveProposalAmount(db, ana.id, a.id, 3_697_700, demoGoal);
     expect(proposalOf(db, a.id)).toMatchObject({ firstYear: 3_697_700, increaseBps: 300, isProposal: true });
+    expect(readGoal(requireAssociation(db, ana.id, a.id).goalJson, 2027)).toEqual(demoGoal);
   });
 });

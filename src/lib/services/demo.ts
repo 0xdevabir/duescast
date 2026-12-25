@@ -1,9 +1,10 @@
-import { and, eq } from "drizzle-orm";
+import { eq } from "drizzle-orm";
 import { createAccount } from "@/lib/auth/accounts";
 import type { Db } from "@/lib/db";
-import { components, scenarios, users } from "@/lib/db/schema";
-import { DEMO_LOGIN, DEMO_PROPOSAL_FIRST_YEAR, demoAssociation, demoComponents } from "@/lib/demo";
+import { components, users } from "@/lib/db/schema";
+import { DEMO_LOGIN, DEMO_PROPOSAL_FIRST_YEAR, demoAssociation, demoComponents, demoGoal } from "@/lib/demo";
 import { createAssociation } from "./associations";
+import { saveProposalAmount } from "./scenarios";
 
 /** Adds the demo account and building once. Never call this in production: the password is public. */
 export async function seedDemo(db: Db): Promise<boolean> {
@@ -15,6 +16,6 @@ export async function seedDemo(db: Db): Promise<boolean> {
   db.insert(components).values(demoComponents.map(({ remainingLife, ...c }) => ({
     ...c, associationId: a.id, nextDueFy: a.startFy + remainingLife, isExample: true,
   }))).run();
-  db.update(scenarios).set({ firstYear: DEMO_PROPOSAL_FIRST_YEAR }).where(and(eq(scenarios.associationId, a.id), eq(scenarios.isProposal, true))).run();
+  saveProposalAmount(db, user.id, a.id, DEMO_PROPOSAL_FIRST_YEAR, demoGoal);
   return true;
 }

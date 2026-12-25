@@ -7,12 +7,15 @@ import { niceCeil } from "@/components/curve/scale";
 import { MoneyField } from "@/components/fields";
 import { FormStatus } from "@/components/form-status";
 import { useForm } from "@/components/use-form";
-import { perUnitMonthly, prepareBuilding, projectPrepared, totalWeight, type Building, type UnitGroup } from "@/lib/engine";
+import { perUnitMonthly, prepareBuilding, projectPrepared, solveContribution, totalWeight, type Building, type UnitGroup } from "@/lib/engine";
 import { dueThatYear, increaseWords, keepToday, listWords, planOf, projectsOf, shortfallWords, withShifts, type ScenarioPlan } from "@/lib/forecast";
 import type { FormState } from "@/lib/form";
+import { engineGoal, type SavedGoal } from "@/lib/goal";
 import { dollars, money, moneyInput, moneyShort, percent, plural } from "@/lib/format";
 import { parseMoney } from "@/lib/validation/parse";
 import { DuesSlider } from "./dues-slider";
+import { Finder } from "./finder";
+import { useGoal, type LendingLine } from "./use-goal";
 import { UnitDues } from "./unit-dues";
 import { YearTable } from "./year-table";
 
@@ -24,8 +27,9 @@ export type WorkspaceProps = {
   reserve: number;
   groups: UnitGroup[];
   plan: ScenarioPlan;
-  /** Smallest first-year amount that keeps the plan at or above $0. Sets the length of the slider. */
-  enough: number | null;
+  goal: SavedGoal;
+  /** The lending percentage for the first forecast year, and the reserve amount it asks for. */
+  line: LendingLine | null;
   save?: (state: FormState, data: FormData) => Promise<FormState>;
   scenarios?: string;
   children?: ReactNode;
@@ -34,11 +38,11 @@ export type WorkspaceProps = {
 const never = async () => ({});
 const balances = (opening: number, rows: { closing: number }[]) => [opening, ...rows.map((r) => r.closing)];
 
-export function Workspace({ building, startFy, operating, reserve, groups, plan, enough, save, scenarios, children }: WorkspaceProps) {
+export function Workspace({ building, startFy, operating, reserve, groups, plan, goal: savedGoal, line, save, scenarios, children }: WorkspaceProps) {
   const [amount, setAmount] = useState(plan.firstYear);
   const [text, setText] = useState(moneyInput(plan.firstYear));
-  const [max, setMax] = useState(() => niceCeil(Math.max(reserve * 2, (enough ?? 0) * 1.5, plan.firstYear * 1.2, 10_000_00), 5));
   const { state, pending, form } = useForm(save ?? never);
+  const aim = useGoal(savedGoal, startFy);
 
   const planned = useMemo(() => withShifts(building, plan.shifts), [building, plan.shifts]);
   const prepared = useMemo(() => prepareBuilding(planned), [planned]);
@@ -46,9 +50,19 @@ export function Workspace({ building, startFy, operating, reserve, groups, plan,
   const projects = useMemo(() => projectsOf(planned, startFy), [planned, startFy]);
   const projection = useMemo(() => projectPrepared(prepared, planOf({ ...plan, firstYear: amount }, startFy)), [prepared, plan, amount, startFy]);
   const table = useDeferredValue(projection);
+  const forecastOnly = useMemo(
+    () => (aim.goal ? solveContribution(planned, planOf(plan, startFy), engineGoal(aim.goal, startFy)) : null),
+    [planned, plan, aim.goal, startFy],
+  );
+  const smallest = forecastOnly !== null && aim.goal?.lending && line ? Math.max(forecastOnly, line.minimum) : forecastOnly;
+  const [max, setMax] = useState(() => niceCeil(Math.max(reserve * 2, (smallest ?? 0) * 1.5, plan.firstYear * 1.2, 10_000_00), 5));
 
   const typed = parseMoney(text);
-  const set = (cents: number) => { setAmount(cents); setText(moneyInput(cents)); };
+  const set = (cents: number) => {
+    setAmount(cents);
+    setText(moneyInput(cents));
+    if (cents > max) setMax(niceCeil(cents * 1.2, 5));
+  };
   const type = (value: string) => {
     setText(value);
     const r = parseMoney(value);
@@ -69,7 +83,9 @@ export function Workspace({ building, startFy, operating, reserve, groups, plan,
     ? dueThatYear(projects, projection.firstShortfallYear!)
     : `The lowest year-end balance is ${dollars(projection.lowestClosing)}, in ${startFy + projection.lowestYear - 1}.`;
   const tight = projection.rows.filter((r) => r.timingRisk).map((r) => startFy + r.year - 1);
-  const unitNow = perUnitMonthly(operating + amount, groups[0]!.weight, totalWeight(groups));
+  const average = (reserves: number) => perUnitMonthly(operating + reserves, groups[0]!.weight, totalWeight(groups));
+  const unitNow = average(amount);
+  const moved = amount !== plan.firstYear;
   const start = projection.rows[0]!.percentFundedStartBps;
   const end = projection.endPercentFundedBps;
 
@@ -101,11 +117,13 @@ export function Workspace({ building, startFy, operating, reserve, groups, plan,
           value={amount} max={max} onChange={set} label={`Reserve contribution in ${startFy}`}
           valueText={`${moneyShort(amount)} in ${startFy}, about ${money(unitNow)} per unit per month. ${headline}`}
           above={{ value: reserve, label: `Today, ${dollars(reserve)}` }}
+          below={smallest === null ? undefined : { value: smallest, label: `Meets your goal, ${dollars(smallest)}` }}
         />
       </div>
       </div>
 
       <form {...form} className="mt-6 grid gap-x-12 gap-y-7 md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
+        {Object.entries(aim.fields).map(([k, v]) => <input key={k} type="hidden" name={k} value={v} />)}
         <UnitDues annual={operating + amount} before={operating + reserve} groups={groups} />
         <div>
           <div className="flex flex-wrap items-end gap-x-4 gap-y-3">
@@ -113,7 +131,7 @@ export function Workspace({ building, startFy, operating, reserve, groups, plan,
               className="min-w-48 flex-1" label={`Into reserves in ${startFy}`} name="firstYear" value={text} onChange={(e) => type(e.target.value)}
               error={typed.ok ? state.errors?.firstYear : typed.error}
             />
-            {save ? <button className="btn btn-main" disabled={pending || !typed.ok || amount === plan.firstYear}>{pending ? "Saving" : "Save this amount"}</button> : null}
+            {save ? <button className="btn btn-main" disabled={pending || !typed.ok || !aim.goal || !(moved || aim.changed)}>{pending ? "Saving" : moved || !aim.changed ? "Save this amount" : "Save this goal"}</button> : null}
           </div>
           <p className="mt-2 text-sm">
             For the whole building, {increase}{delayed ? `, with ${plural(delayed, "project")} delayed` : ""}
@@ -122,7 +140,7 @@ export function Workspace({ building, startFy, operating, reserve, groups, plan,
           </p>
           {save ? (
             <div className="mt-3">
-              {amount !== plan.firstYear && typed.ok
+              {moved && typed.ok
                 ? <p className="hint">Not saved yet. The saved proposal is {moneyShort(plan.firstYear)}. <button type="button" className="btn-text !min-h-0 !p-0" onClick={() => set(plan.firstYear)}>Go back to it</button></p>
                 : <FormStatus state={state} pending={pending} />}
             </div>
@@ -136,6 +154,11 @@ export function Workspace({ building, startFy, operating, reserve, groups, plan,
         </p>
       ) : null}
       {children}
+
+      <Finder
+        text={aim.text} onText={aim.setText} errors={aim.errors} goal={aim.goal} answer={smallest} forecastOnly={forecastOnly} line={line}
+        startFy={startFy} increase={increase} perUnit={average} inUse={smallest === amount} onUse={() => smallest !== null && set(smallest)}
+      />
 
       <section className="mt-14">
         <h2>Year by year</h2>

@@ -90,7 +90,7 @@ Each is one commit and push, with typecheck, lint and tests passing.
 - [x] **F6 Association setup.** List, set up, settings, unit groups, live total, state notice, delete. Test that a second user gets 404.
 - [x] **F7 Components.** Inventory, templates marked as examples, edit, duplicate, delete, limits.
 - [x] **F8 Forecast workspace.** Curve, slider, result sentence, year table, percent funded, timing warning, example-cost notice, empty state. Saves the slider to the proposal scenario.
-- [ ] **F9 Smallest amount.** Three goals, optional lending percentage, which limit decided it, baseline label, association lending page.
+- [x] **F9 Smallest amount.** Three goals, optional lending percentage, which limit decided it, baseline label, association lending page.
 - [ ] **F10 Scenarios.** Four starting points, editor, solve a one-off charge, overlay and comparison table, mark as proposal.
 - [ ] **F11 Owner proposal.** Draft, preview, publish a snapshot, turn off, `/p/[token]`, print layout, honest "If we vote no".
 - [ ] **F12 Actuals and history.** Record a project, new quote, start next year, adopt a version, overlay, CSV. Test the completed-this-year and "Start next year" rules above.

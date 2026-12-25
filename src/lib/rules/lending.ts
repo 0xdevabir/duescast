@@ -55,6 +55,9 @@ export function nextRule(rules: LendingRule[], agency: Agency, applicationDate: 
     .reduce<LendingRule | null>((a, b) => (a && starts(a) <= starts(b) ? a : b), null);
 }
 
+/** The highest percentage listed for applications up to the end of a year, for planning that year's budget. */
+export const lineInYear = (rules: LendingRule[], year: number) => Math.max(...AGENCIES.map((a) => pickRule(rules, a, `${year}-12-31`).minBps));
+
 const DAY = 86_400_000;
 export const isOutOfDate = (rule: LendingRule, today: string) =>
   !rule.yourSetting && Date.parse(today) - Date.parse(rule.checkedOn) > 90 * DAY;

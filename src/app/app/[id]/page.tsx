@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { TitleBlock } from "@/components/forecast/title-block";
 import { Workspace } from "@/components/forecast/workspace";
-import { solveContribution } from "@/lib/engine";
-import { planOf, withShifts } from "@/lib/forecast";
+import { readGoal } from "@/lib/goal";
 import { ownAssociation } from "@/lib/own";
+import { lendingLine } from "@/lib/rules/own";
 import { unitGroupsOf } from "@/lib/services/associations";
 import { forecastData } from "@/lib/services/scenarios";
 import { saveAmountAction } from "./actions";
@@ -28,12 +28,11 @@ export default async function ForecastPage({ params }: { params: Promise<{ id: s
     );
 
   const examples = components.filter((c) => c.isExample).length;
-  const { firstYear: _first, ...shape } = planOf(proposal, a.startFy);
   return (
     <div className="pt-9">
       <Workspace
         building={building} startFy={a.startFy} operating={a.operatingAssessments} reserve={a.reserveContribution} groups={unitGroupsOf(db, a)} plan={proposal}
-        enough={solveContribution(withShifts(building, proposal.shifts), shape, { floor: 0 })} save={saveAmountAction.bind(null, id)}
+        goal={readGoal(a.goalJson, a.startFy)} line={lendingLine(db, a)} save={saveAmountAction.bind(null, id)}
       >
         {examples ? (
           <p className="note note-short measure mt-8 text-sm">

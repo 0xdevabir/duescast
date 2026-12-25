@@ -1,3 +1,4 @@
+import type { SavedGoal } from "@/lib/goal";
 import type { AssociationInput } from "@/lib/validation/association";
 import type { ComponentInput } from "@/lib/validation/component";
 
@@ -26,5 +27,6 @@ export const demoComponents: ComponentInput[] = [
 
 /** The demo board wants at least $25,000 left at the end of every year. */
 export const DEMO_FLOOR = 2_500_000;
+export const demoGoal: SavedGoal = { kind: "floor", floor: DEMO_FLOOR, percentBps: 10_000, byFy: demoAssociation.startFy + 29, lending: false };
 /** Smallest first-year amount for that goal with 3% yearly increases. Checked in tests/components.test.ts. */
 export const DEMO_PROPOSAL_FIRST_YEAR = 3_697_700;
